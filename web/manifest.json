@@ -1,0 +1,8 @@
+{
+  "manifest_version":3,"name":"青珩 · 湖月","version":"3.0.0",
+  "description":"ChatGPT 的本地青金动态背景、开场及会话反馈。所有绘制都在浏览器内完成。",
+  "permissions":["storage"],
+  "action":{"default_popup":"popup.html","default_title":"青珩 · 湖月"},
+  "content_scripts":[{"matches":["https://chatgpt.com/*"],"js":["motion.js","lake.js","skin.js"],"css":["skin.css"],"run_at":"document_idle"}],
+  "web_accessible_resources":[{"resources":["jade.png","blink.png"],"matches":["https://chatgpt.com/*"]}]
+}

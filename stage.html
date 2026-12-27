@@ -1,0 +1,13 @@
+<!doctype html><html><meta charset="utf-8"><style>html,body{margin:0;background:transparent;overflow:hidden}canvas{width:100vw;height:100vh;display:block;pointer-events:none}</style><canvas></canvas><script src="web/motion.js"></script><script src="web/lake.js"></script><script>
+const lake=new Lake(document.querySelector('canvas'),"web/",true);
+let scheduled;
+onresize=()=>{cancelAnimationFrame(scheduled);scheduled=requestAnimationFrame(()=>{lake.resize();if(lake.j.a)lake.render(lake.j.clock())})}
+function command(action,amount,reduce){
+ lake.amount=amount;lake.reduced=reduce;
+ if(action==='hide'){lake.live(false);return}
+ if(action!=='show')lake.cue(action);
+ if(!lake.running)lake.live(true)
+ if(lake.j.a)lake.render(lake.j.clock())
+}
+lake.ready.then(()=>{window.webkit?.messageHandlers?.stage?.postMessage("ready")});
+</script></html>

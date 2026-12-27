@@ -1,0 +1,29 @@
+html[data-qh] {background:#071715!important;isolation:isolate;--qh-ink:#f1f1e7;--qh-edge:rgba(225,201,145,.25);--qh-gold:#ead2a1;--qh-veil:.56;color-scheme:dark}
+html[data-qh] body {isolation:isolate;background:transparent!important;color:var(--qh-ink)!important}
+html[data-qh] :is(body,main,#main):not(dialog *) {
+ --bg-primary:transparent; --main-surface-primary:transparent; --bg-elevated-primary:#142927; --bg-secondary:#142927; --sidebar-surface-primary:rgba(7,25,24,.82);
+ --text-primary:#f4f2e9;--text-secondary:#b8cac5;--text-tertiary:#a1b5ad;--border-light:#ffffff18;--message-surface:#1f3d36;--composer-surface-primary:rgba(13,34,33,.91);
+}
+html[data-qh] :is(main,#main,#__next,body>div:has(main),div:has(>main),div:has(>#main),main [class*="bg-token-bg-primary"]:has([data-message-author-role]),[data-testid="conversation-turns"],[data-testid^="conversation-turn-"],#thread,#thread-bottom-container){background:transparent!important}
+html[data-qh] :is(#stage-slideover-sidebar,#sidebar,[data-testid="sidebar"],nav[aria-label="Chat history"],nav[aria-label="聊天历史记录"]){background:rgba(7,24,23,.86)!important;backdrop-filter:blur(20px);border-right:1px solid #c3d3ab1b;color:#e7eee8!important}
+html[data-qh] :is(#sidebar,#stage-slideover-sidebar,nav) a[aria-current="page"]{background:#ddc88b1a!important;color:var(--qh-gold)!important}
+html[data-qh] :is(#page-header,main>header){background:linear-gradient(180deg,#0617169c,transparent)!important;color:#f7f2e5!important}
+html[data-qh] :is([data-message-author-role="assistant"],[data-message-author-role="assistant"] .markdown){color:#f6f5ee!important;text-shadow:0 1px 4px #0009}
+html[data-qh] [data-message-author-role="assistant"] a{color:#e8d5a3!important}
+html[data-qh] [data-message-author-role="assistant"] :is(pre,code){text-shadow:none}
+html[data-qh] [data-message-author-role="user"] :is(.user-message-bubble,[class*="bg-token-message-surface"]){background:rgba(32,65,57,.88)!important;border:1px solid #ddc18433;color:#f2f4e8!important;backdrop-filter:blur(13px);border-radius:20px}
+html[data-qh] :is([data-testid="composer-background"],form:has(#prompt-textarea):not(:has([data-testid="composer-background"]))){background:linear-gradient(110deg,#142e2ce8,#0e2322c9)!important;backdrop-filter:blur(19px);border-radius:24px!important;box-shadow:0 0 0 1px var(--qh-edge),0 10px 30px #0002!important;color:#edf2e9!important;transition:box-shadow .35s}
+html[data-qh] :is(form:has(#prompt-textarea),[data-testid="composer-background"]):focus-within{--qh-edge:rgba(224,193,126,.55)}
+html[data-qh] #prompt-textarea{color:#f7f2e7!important;caret-color:#ffdb9b}
+html[data-qh] :is(#composer-submit-button,[data-testid="send-button"],[data-testid="stop-button"]):not(:disabled){background:var(--qh-gold)!important;color:#0c2320!important}
+html[data-qh] :is([role="menu"],[role="dialog"],[role="listbox"],[data-radix-popper-content-wrapper] [role="menu"]){--bg-primary:#122624;--main-surface-primary:#122624;--bg-secondary:#19312e;background-color:#122624!important;color:#f2f4ed!important}
+#qh-lake {position:fixed!important;inset:0;z-index:-1;overflow:hidden;pointer-events:none!important;user-select:none;background:#071917;contain:strict}
+#qh-lake canvas{display:block;width:100%;height:100%;filter:saturate(.88) blur(.45px);transform:scale(1.004)}
+#qh-lake:after {content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,17,18,.45),rgba(2,17,18,.74) 29%,rgba(4,21,22,.77) 55%,rgba(2,17,18,.54) 70%,rgba(2,17,18,.21) 84%,rgba(2,17,18,.34)),linear-gradient(0deg,#041a1b8c,transparent 55%);opacity:var(--qh-shade,1)}
+#qh-lake.qh-film{z-index:2147483645;pointer-events:auto!important;cursor:pointer}
+#qh-lake.qh-film:after{opacity:0}
+#qh-lake.qh-film canvas{filter:none;transform:none}
+@media(max-width:1100px){#qh-lake:after{background:linear-gradient(90deg,#041716a6,#031615c7 55%,#0417169c)}}
+@media(max-width:680px){#qh-lake:after{background:#041917bd}}
+#qh-intro{position:fixed;inset:0;display:block;width:100vw;height:100vh;z-index:2147483646;cursor:pointer;pointer-events:auto;background:#061413}
+#qh-intro[hidden]{display:none!important}

@@ -1,0 +1,70 @@
+<!DOCTYPE html><html lang="zh-CN" data-qh="lake"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>青珩 · 湖月 | 交互预览</title>
+<link rel="stylesheet" href="web/skin.css">
+<style>
+*{box-sizing:border-box}body{margin:0;height:100dvh;display:flex;color:#e2ece8;background:#091c19;font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}button,textarea{font:inherit;color:inherit;border:0;background:none;outline-offset:4px}button{display:inline-flex;align-items:center;gap:8px;cursor:pointer;padding:8px 11px;border-radius:12px}button:hover,button:focus-visible{background:#a1c9c21c}svg{width:18px;height:18px;stroke-width:1.65;flex-shrink:0}button:focus-visible{outline:1px solid #e1c891}
+#sidebar{display:flex;flex-direction:column;flex:none;width:clamp(190px,18vw,264px);padding:24px 17px;background:#0d201f8f;gap:6px}
+.brand{display:flex;align-items:center;gap:13px;padding:3px 10px 24px;color:#ecd29e;font:500 23px "Songti SC",serif;letter-spacing:4px}.brand svg{width:33px;height:33px;stroke-width:1.1}
+#sidebar button{width:100%;font-size:14px;gap:13px;line-height:1.85}
+#sidebar small{margin:30px 12px 5px;color:#99aaa4}
+#sidebar .selected{background:#debf8120;color:#f2d497}
+.end{margin-top:auto;padding:12px 10px 0;border-top:1px solid #e4d7b01f;font-size:12px;color:#a7bdb4}
+main{display:flex;flex:1;flex-direction:column;min-width:0}
+header, .actions, footer,.tools{display:flex;align-items:center}header{padding:16px 26px;justify-content:space-between;gap:8px}header b{font-size:18px;font-weight:540;display:flex;align-items:center;gap:10px}header b small{font:12px -apple-system,sans-serif;color:#a9beb5;letter-spacing:.05em}
+.actions{gap:6px;font-size:14px}.actions button{background:#0b242288;border:1px solid #e3d9b52b;backdrop-filter:blur(20px);color:#e8eadc}
+#thread{flex:1;overflow:auto;scrollbar-width:thin;scrollbar-color:#f4ebc129 transparent;mask-image:linear-gradient(transparent,#000 6%,#000 95%,transparent)}
+.messages,form{width:min(76%,765px);margin-left:clamp(32px,7vw,136px)}
+.messages{padding:clamp(38px,8vh,108px) 0 28px;min-height:100%}
+.user-message-bubble{padding:11px 19px;line-height:1.7;max-width:88%;width:fit-content;margin:0 0 35px auto;white-space:pre-wrap;overflow-wrap:anywhere}
+[data-message-author-role=assistant]{padding:0 0 30px;max-width:76%;font-size:16px;line-height:2.02}
+[data-message-author-role=assistant] label{display:flex;align-items:center;gap:10px;font-size:14px;color:#ebca8f}
+[data-message-author-role=assistant] label svg{width:24px;height:24px;stroke-width:1.3}
+.poem{font:400 clamp(23px,2.05vw,32px)/1.95 "Songti SC","STSong",serif;letter-spacing:.125em;color:#fff7e3;margin:14px 0 0}
+.copy{font-size:12px;padding:7px 1px;color:#b6c8bf;margin-top:12px}
+form{flex:none;padding:18px 19px 12px}
+textarea{resize:none;outline:none;width:100%;display:block;line-height:1.6;height:58px}textarea::placeholder{color:#a3b4ad}footer{justify-content:space-between}footer small{color:#9db3a8;font-size:12px}.tools{gap:8px}.tools span{color:#aec3b8;font-size:13px}
+#composer-submit-button{border-radius:50%;background:#cfb585;color:#132823;padding:10px}#composer-submit-button svg{width:21px;height:21px;stroke-width:2}
+.hint{font-size:12px;opacity:.75;margin:13px 0 17px clamp(32px,7vw,136px)}
+@media(max-width:910px){#sidebar{display:none}.messages,form{margin:0 auto;width:88%}.hint{margin-left:6%}}
+@media(max-width:580px){header{padding:12px 4%}header b{font-size:15px}header b small,.actions span{display:none}.actions button{padding:8px}.messages{padding-top:30px}.poem{font-size:20px;letter-spacing:.05em}[data-message-author-role=assistant]{max-width:100%}footer small{font-size:11px}.user-message-bubble{margin-bottom:20px}}
+</style>
+<body><div id="qh-lake"><canvas></canvas></div>
+<aside id="sidebar"><div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a7 7 0 1 0 10 10"/></svg>青珩</div>
+<button id="new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/></svg>新对话</button>
+<small>本地示例</small>
+<button class="selected" data-index="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 5h4"/><path d="M20 3v4"/><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>月下听湖</button>
+<button data-index="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>水墨与流光</button>
+<button data-index="2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z"/><path d="M16 8 2 22"/><path d="M17.5 15H9"/></svg>一封春信</button>
+<div class="end">湖月　 /　QINGHENG</div></aside>
+<main><header><b>ChatGPT <small>交互预览</small></b><div class="actions">
+<button id="film" aria-label="重播开场"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg><span>重播开场</span></button><button id="pause" aria-label="暂停或恢复"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></svg><span>暂停</span></button><button id="color" aria-label="切换浓度"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 4h.01"/><path d="M20 12h.01"/><path d="M12 20h.01"/><path d="M4 12h.01"/><path d="M17.657 6.343h.01"/><path d="M17.657 17.657h.01"/><path d="M6.343 17.657h.01"/><path d="M6.343 6.343h.01"/></svg><span>浓度</span></button></div></header>
+<div id="thread"><div class="messages"></div></div>
+<form><textarea id="prompt-textarea" placeholder="试着发一句话，看看她的反应…" aria-label="本地模拟输入"></textarea><footer><small id="state" role="status">静候 · 湖面微光</small><div class="tools"><button type="button" id="act"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg>演示反馈</button><button id="composer-submit-button" data-testid="send-button" aria-label="发送"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button></div></footer></form><div class="hint">本地演示 · 消息不会上传，回复为示例文本</div></main>
+<canvas id="qh-intro" hidden></canvas>
+<script src="web/motion.js"></script><script src="web/lake.js"></script>
+<script>
+const $=x=>document.querySelector(x), input=$('textarea'),pane=$('#thread'),feed=$('.messages'),cover=$('#qh-intro'),board=$('#qh-lake canvas'),lake=new Lake(board,'web/')
+const samples=[['请用四句诗，写下眼前的夜色。','山色沉入墨，\n月光浮作金。\n风来吹不散，\n一湖星与云。'],['为什么金色的光在水面上会断开？','湖面上每一道微小的波纹，都像一面朝向不同的镜子。只有角度恰好的那些，会把月光送进你的眼睛。'],['给远方的朋友写一封短短的春信。','见字如晤。\n\n湖边的柳树发芽了。我沿着去年的小路走了一程，想起你说，春天来的时候要一起划船。船还系在桥下，等你。']]
+let seq=[],busy=false,film=false,dim=0,idx=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches
+function msg(user,txt,poem=false){const el=document.createElement('div');el.dataset.messageAuthorRole=user?'user':'assistant';if(!user)el.innerHTML='<label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a7 7 0 1 0 10 10"/></svg>青珩</label>';const p=document.createElement('div');p.style.whiteSpace='pre-wrap';p.className=user?'user-message-bubble':poem?'poem':'';p.textContent=txt;el.append(p);feed.append(el);return p}
+function select(i){reset();idx=i;feed.replaceChildren();document.querySelectorAll('[data-index]').forEach(b=>b.classList.toggle('selected',+b.dataset.index===i));if(i>=0){msg(true,samples[i][0]);msg(false,samples[i][1],i===0)}pane.scrollTop=0}
+function signal(n){lake.cue(n);$('#state').textContent=({idle:'静候 · 湖面微光',sent:'送出 · 抬眸',think:'思考 · 龙角流金',done:'完成 · 微笑'})[n]}
+function reset(){seq.forEach(clearTimeout);seq=[];busy=false;signal('idle');$('#act').textContent='演示反馈';$('#composer-submit-button').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>'}
+function delay(t,f){seq.push(setTimeout(f,t))}
+function send(demo){
+ if(busy){reset();return}
+ const text=input.value.trim();if(!text&&!demo)return
+ reset();busy=true;if(!demo){msg(true,text);input.value='';pane.scrollTop=pane.scrollHeight}
+ $('#act').textContent='停止';$('#composer-submit-button').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/></svg>';signal('sent');delay(640,()=>signal('think'))
+ delay(2150,()=>{if(!demo){const p=msg(false,'');Array.from('听见了。湖心刚好泛起一圈涟漪。').forEach((c,i)=>delay(i*91,()=>{p.textContent+=c;pane.scrollTop=pane.scrollHeight}))}})
+ delay(4150,()=>{reset();signal('done');delay(3300,()=>signal('idle'))})
+}
+function end(){film=false;cover.hidden=true;lake.cue('skip');lake.render(lake.j.clock())}
+function intro(){if(paused){paused=false;motion()}reset();film=true;cover.hidden=false;lake.cue('intro');lake.render(lake.j.clock())}
+lake.onframe=(fade,d)=>{if(film){if(cover.width!==board.width||cover.height!==board.height){cover.width=board.width;cover.height=board.height}cover.getContext('2d').drawImage(board,0,0);cover.style.opacity=1-fade;if(d>=12)queueMicrotask(end)}}
+function motion(){lake.reduced=paused;$('#pause').innerHTML=paused?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg><span>恢复</span>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></svg><span>暂停</span>';if(lake.j.a)lake.render(lake.j.clock())}
+$('#pause').onclick=()=>{paused=!paused;motion()};$('#film').onclick=intro;cover.onclick=end;$('#color').onclick=()=>{dim=(dim+1)%3;board.style.opacity=[1,.78,.56][dim];$('#qh-lake').style.setProperty('--qh-shade',[1,.78,.65][dim])}
+$('form').onsubmit=e=>{e.preventDefault();send(false)};input.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();if(!busy)send(false)}}
+$('#act').onclick=()=>send(true);$('#new').onclick=()=>{select(-1);input.focus()};document.querySelectorAll('[data-index]').forEach(b=>b.onclick=()=>select(+b.dataset.index))
+window.onkeydown=e=>{if(film&&e.key==='Escape')end()};window.onresize=()=>{lake.resize();if(lake.j.a)lake.render(lake.j.clock())}
+select(0);lake.ready.then(()=>{motion();lake.live(true);if(location.hash==='#intro'&&!paused)intro()})
+</script></body></html>
